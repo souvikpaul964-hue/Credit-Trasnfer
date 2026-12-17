@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Enterprise design system — "Pipeline as Product"
+ * (docs/ENTERPRISE_REDESIGN_DESIGN.md §5)
+ * Token NAMES stay stable across all 16 pages; VALUES follow the
+ * data-derived enterprise palette: cool-neutral surfaces, institutional
+ * navy, one blue accent, semantic status colors only.
+ * ------------------------------------------------------------------------- */
+@theme {
+  --font-display: "Fraunces", Georgia, serif; /* page titles only */
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif; /* all UI text */
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace; /* codes, equations */
+
+  /* Cool neutral surfaces */
+  --color-paper: #f8fafc;
+  --color-paper-deep: #eef2f7;
+  --color-card: #ffffff;
+  --color-rule: #cbd5e1;
+
+  /* Ink — text */
+  --color-ink: #0f172a;
+  --color-ink-soft: #475569;
+  --color-ink-faint: #64748b;
+
+  /* Navy — sidebar, headings, primary surfaces */
+  --color-navy: #1e3a5f;
+  --color-navy-soft: #2a4e7a;
+
+  /* Blue accent — primary actions, links, active states, focus */
+  --color-wine: #2563eb;
+  --color-wine-soft: #1d4ed8;
+  --color-violet: #2563eb;
+  --color-violet-soft: #60a5fa;
+
+  /* Status semantics — meaning never changes, values align to palette */
+  --color-ochre: #b45309;
+  --color-ochre-soft: #d97706;
+  --color-sage: #15803d;
+  --color-sage-soft: #16a34a;
+  --color-danger: #dc2626;
+  --color-success: #15803d;
+
+  /* Darker siblings for TEXT ON tinted status backgrounds — a 5–15% tint
+   * lightens the surface, so the base status color would drop below 4.5:1 */
+  --color-sage-ink: #166534;
+  --color-danger-ink: #b91c1c;
+  --color-ochre-ink: #92400e;
+
+  /* One elevation level — dialogs/popovers only, cards stay flat */
+  --shadow-pop: 0 12px 32px -12px rgba(15, 23, 42, 0.24);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-paper); /* flat — no gradient decoration */
+  color: var(--color-ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display serif carries page titles; headings inside content are sans. */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2,
+h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-rule);
+  box-shadow: none; /* flat surfaces; elevation is reserved for popovers */
+}
+
+.rule-line {
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Sentence-case badges — status reads as language, not signage. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 1px;
+}
+
+/* Visible keyboard focus everywhere — blue, never color-only. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Data tables — compact density, hairline rules, uppercase column keys. */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.data th {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-faint);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper);
+  white-space: nowrap;
+}
+
+table.data td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--color-paper-deep);
+  font-size: 0.8125rem;
+  vertical-align: top;
+}
+
+table.data tbody tr:hover {
+  background: var(--color-paper);
+}
+
+.page-enter {
+  animation: pageIn 0.25s ease-out both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Skeleton loading — reserves space, no layout shift. */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-paper-deep) 25%,
+    #e2e8f0 50%,
+    var(--color-paper-deep) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 3px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Motion: subtle only, and off when the user asks for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Touch targets ≥ 44px (delivery checklist; WCAG 2.5.5).
+ * Element-level so every instance is covered — buttons, selects and text-like
+ * inputs across all 19 pages. Native checkboxes/radios are excluded: their
+ * size is user-agent controlled (a WCAG target-size exception) and 44px boxes
+ * would wreck dense tables. Link-styled actions (text-wine buttons/anchors)
+ * become flex so min-height applies and their labels stay centred.
+ * ------------------------------------------------------------------------- */
+button,
+select,
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+textarea {
+  min-height: 44px;
+}
+
+/* Icon-only and link-styled buttons are height-fixed above but still too
+ * narrow (28–42px); every button gets a 44px-wide tap zone too. */
+button {
+  min-width: 44px;
+}
+
+a.text-wine {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
